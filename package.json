@@ -1,0 +1,1 @@
+{"dependencies":{"@openuidev/react-lang":"^1.3.0","next":"^15.5.0","react":"^19.1.0","react-dom":"^19.1.0","zod":"^4.0.0"},"name":"alpha-flow-trend-radar","private":true,"scripts":{"build":"next build","dev":"next dev -p 3210","start":"next start -p 3210"},"version":"0.1.0"}
