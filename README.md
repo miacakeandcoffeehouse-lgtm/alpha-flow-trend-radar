@@ -23,8 +23,11 @@ Best Use of Monid).
    component library defined in `lib/library.js`. A model can emit the same
    language — that is the OpenUI free-model slot (`THESYS_API_KEY`).
 
-Video angles are currently rule-based from the fetched data (labelled as
-such in the UI), not AI-generated.
+Video angles are rule-based by default. When `THESYS_API_KEY` is set, the
+server asks an OpenUI Gateway **free** model (`google/gemini-3.6-flash-free`
+unless `OPENUI_MODEL` overrides it; non-`-free` models are refused) to write
+the angles from the fetched posts, and the UI labels them with the model name.
+Any Gateway failure falls back to the rule-based angles.
 
 ## Run locally (sample data, no keys)
 
@@ -58,5 +61,6 @@ npm run dev
 ```
 
 With `MONID_API_KEY` set, every topic search calls Monid live (free
-endpoints only, price-gated). `THESYS_API_KEY` is reserved for letting an
-OpenUI free model write the screen/angles.
+endpoints only, price-gated). With `THESYS_API_KEY` set (create a free key in
+the Thesys Console, or `npx @openuidev/cli@latest generate-api-key --file
+.env.local`), an OpenUI Gateway free model writes the video angles.
