@@ -47,7 +47,7 @@ export default function Home() {
     : "";
 
   const lang = useMemo(
-    () => (data ? buildLang({ topic: data.topic || data.query, modeLabel, posts }) : ""),
+    () => (data ? buildLang({ topic: data.topic || data.query, modeLabel, posts, angles: data.angles, anglesLabel: data.anglesLabel }) : ""),
     [data, posts, modeLabel]
   );
 
